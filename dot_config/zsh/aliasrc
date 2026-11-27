@@ -1,7 +1,6 @@
 #!/usr/bin/env zsh
 # Navigation
 alias ..='cd ..'
-# alias ...='cd ../..'
 alias .2='cd ../..'
 alias .3='cd ../../..'
 alias .4='cd ../../../..'
@@ -32,7 +31,6 @@ alias mv='mv -iv'
 alias rm='rm -i'
 
 # Termbin
-## REMEMBER TO PIPE OUTPUT
 if command -v nc >/dev/null 2>&1; then
   alias -g TB='| nc termbin.com 9999'
 fi
@@ -47,7 +45,6 @@ fi
 ## Internet connection
 alias check='ping -c 4 ping.archlinux.org'
 alias myip='curl ip.me'
-# alias speed='speedtest --single --secure'
 
 # Pacman
 alias cleanup='sudo pacman -Rns $(pacman -Qtdq)'
@@ -65,13 +62,6 @@ fi
 if command -v mpv fd fzf sed xargs >/dev/null 2>&1; then
   mpvf() { fd "mp4$|mkv$" --type=f --color=never ~/Videos/ | fzf --scheme=path | sed 's/^/"/;s/$/"/' | xargs -rI % mpv %; }
 fi
-
-## Pihole shortcuts
-# alias pihole='kitten ssh amaterasu'
-# alias pi-update='kitten ssh -t amaterasu "sudo apt update && sudo apt upgrade -y"'
-# alias pi-gravity='kitten ssh -t amaterasu "sudo pihole -g"'
-# alias pi-shutdown='kitten ssh -t amaterasu "sudo systemctl poweroff"'
-# alias pi-reboot='kitten ssh -t amaterasu "sudo systemctl reboot"'
 
 ## Terminal
 # HACK: For some reason, clear doesn't work properly with xterm-kitty when output exceeds number of rows
@@ -112,11 +102,6 @@ if command -v yazi >/dev/null 2>&1; then
     command rm -f -- "$tmp"
   }
 fi
-
-# Fix adb
-# if command -v adb >/dev/null 2>&1; then
-#   alias adb='HOME=$XDG_DATA_HOME/android adb'
-# fi
 
 # Fun
 ## Terminal rickroll
