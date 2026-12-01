@@ -26,3 +26,4 @@
 --style=full
 --color=always
 --decorations=always
+--sanitize=auto
