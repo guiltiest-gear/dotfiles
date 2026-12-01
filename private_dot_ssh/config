@@ -7,6 +7,7 @@ Host *
 Host aur.archlinux.org
   IdentityFile ~/.ssh/aur
   User aur
+  ControlPersist 60
 Host amaterasu
   IdentityFile ~/.ssh/amaterasu
   Compression no
