@@ -4,10 +4,13 @@
 # Embed thumbnail
 --embed-thumbnail
 
+# Use aria2c for http/ftp downloads
+--downloader aria2c
+
 # Use native downloader
 --downloader dash,m3u8:native
 
-# Use three concurent fragments
+# Use three concurrent fragments
 -N 3
 
 # Output to downloads directory
