@@ -14,9 +14,14 @@ run() {
   fi
 }
 
+# Set the compose key to right alt
+setxkbmap -option compose:ralt &
+
+# Fix java applications misbehaving
+wmname LG3D &
+
 # Start and fork snixembed
-# NOTE: Keep near start to avoid race conditions
-pgrep --quiet -f "snixembed --fork" || snixembed --fork
+pgrep --quiet -f snixembed || snixembed --fork
 
 # Start picom
 pgrep --quiet -f "picom -b" || picom -b
@@ -25,7 +30,7 @@ pgrep --quiet -f "picom -b" || picom -b
 run /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 
 # Start pcmanfm daemon
-pgrep --quiet -f "pcmanfm -d" || exec pcmanfm -d &
+run pcmanfm -d
 
 # Start emote
 run emote
@@ -37,17 +42,10 @@ pgrep --quiet -f "unclutter -b" || unclutter -b
 run "clipcatd --replace"
 
 # Start gammastep
-# run gammastep
-pgrep --quiet -f gammastep || exec gammastep &
+pgrep --quiet -f "gammastep" || exec gammastep &
 
 # Start nm-applet
 run nm-applet
 
 # Start the arch-update tray icon
-pgrep --quiet -f "arch-update --tray" || sleep 3 && exec arch-update --tray &
-
-# Set the compose key to right alt
-setxkbmap -option compose:ralt &
-
-# Fix java applications misbehaving
-wmname LG3D &
+pgrep --quiet -f "arch-update-tray" || sleep 3 && exec arch-update --tray &
