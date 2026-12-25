@@ -6,7 +6,7 @@ sort_dir_first = true
 mouse_events = []
 
 [opener]
-play = [{ run = "mpv %s", orphan = true, for = "unix" }]
+play = [{ run = "devour mpv %s", orphan = true, for = "unix" }]
 edit = [{ run = "$EDITOR %s", block = true, for = "unix" }]
 pdf-open = [{ run = "zathura %s", orphan = true, for = "unix" }]
 open = [{ run = "xdg-open %s1", desc = "Open" }]
