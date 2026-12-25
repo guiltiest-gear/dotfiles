@@ -39,7 +39,7 @@ run emote
 pgrep --quiet -f "unclutter -b" || unclutter -b
 
 # Start clipcat
-run "clipcatd --replace"
+run clipcatd --replace
 
 # Start gammastep
 pgrep --quiet -f "gammastep" || exec gammastep &
