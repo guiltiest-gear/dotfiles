@@ -42,7 +42,7 @@ pgrep --quiet -f "unclutter -b" || unclutter -b
 run clipcatd --replace
 
 # Start gammastep
-pgrep --quiet -f "gammastep" || exec gammastep &
+run gammastep
 
 # Start nm-applet
 run nm-applet
