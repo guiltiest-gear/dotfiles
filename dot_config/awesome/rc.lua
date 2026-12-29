@@ -671,6 +671,15 @@ awful.rules.rules = {
     },
   },
 
+  -- Always maximize mpv
+  {
+    rule = { class = "mpv" },
+    properties = {
+      size_hints_honor = false,
+      fullscreen = true,
+    },
+  },
+
   -- XClicker should always be on top of other windows
   {
     rule = { name = "XClicker" },
